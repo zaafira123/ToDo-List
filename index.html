@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Cute Todo List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>✨ My Todo List ✨</h1>
+            <button id="darkModeBtn" class="dark-mode-btn">🌙 Dark Mode</button>
+        </div>
+        
+        <!-- Input Section -->
+        <div class="input-section">
+            <input 
+                type="text" 
+                id="todoInput" 
+                placeholder="What needs to be done? 💭"
+                autocomplete="off"
+            >
+            
+            <select id="prioritySelect" class="priority-select">
+                <option value="low">Low 📗</option>
+                <option value="medium" selected>Medium 💛</option>
+                <option value="high">High ❤️</option>
+            </select>
+            
+            <input 
+                type="date" 
+                id="dueDate"
+                class="due-date-input"
+            >
+            
+            <button id="addBtn" class="add-btn">Add Task 🚀</button>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="filter-section">
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Search tasks... 🔍"
+                autocomplete="off"
+            >
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <p class="progress-text">
+                <span id="completedCount">0</span> / <span id="totalCount">0</span> tasks completed
+            </p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-number" id="highCount">0</span>
+                <span class="stat-label">High Priority ❤️</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" id="mediumCount">0</span>
+                <span class="stat-label">Medium Priority 💛</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" id="lowCount">0</span>
+                <span class="stat-label">Low Priority 📗</span>
+            </div>
+        </div>
+
+        <!-- Todo List -->
+        <ul id="todoList" class="todo-list">
+            <!-- Tasks appear here -->
+        </ul>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+            <p>🎉 No tasks! You're all set!</p>
+            <p>Add a new task to get started 🌟</p>
+        </div>
+    </div>
+
+    <!-- Sound effect audio elements (silent) -->
+    <audio id="addSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj==" type="audio/wav">
+    </audio>
+    <audio id="completeSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBg==" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body

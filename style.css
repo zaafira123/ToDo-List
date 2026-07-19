@@ -1,0 +1,413 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #ff9ff3;
+    --secondary: #54a0ff;
+    --accent: #48dbfb;
+    --success: #1dd1a1;
+    --warning: #ffa502;
+    --danger: #ee5a6f;
+    --light-bg: #fff5f7;
+    --text-dark: #2c3e50;
+    --border: #f1f2f6;
+}
+
+body.dark-mode {
+    --light-bg: #1a1a2e;
+    --text-dark: #eee;
+    --border: #16213e;
+}
+
+body {
+    font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: background 0.3s ease;
+}
+
+body.dark-mode {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.container {
+    background: var(--light-bg);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 600px;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 32px;
+    background: linear-gradient(135deg, #ff9ff3, #54a0ff, #48dbfb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+}
+
+.dark-mode-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.dark-mode-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(72, 219, 251, 0.4);
+}
+
+/* Input Section */
+.input-section {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+#todoInput {
+    padding: 12px 15px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 16px;
+    background: white;
+    color: var(--text-dark);
+    transition: all 0.3s;
+}
+
+#todoInput:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(255, 159, 243, 0.2);
+}
+
+.priority-select,
+.due-date-input {
+    padding: 12px 10px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 14px;
+    background: white;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.priority-select:focus,
+.due-date-input:focus {
+    outline: none;
+    border-color: var(--secondary);
+}
+
+.add-btn {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(255, 159, 243, 0.3);
+}
+
+.add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 159, 243, 0.4);
+}
+
+.add-btn:active {
+    transform: scale(0.98);
+}
+
+/* Filter Section */
+.filter-section {
+    margin-bottom: 20px;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 16px;
+    background: white;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    transition: all 0.3s;
+}
+
+#searchInput:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-btn {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid var(--border);
+    background: white;
+    color: var(--text-dark);
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover {
+    border-color: var(--secondary);
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, var(--secondary), var(--accent));
+    color: white;
+    border-color: transparent;
+}
+
+/* Progress Section */
+.progress-section {
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 8px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    width: 0%;
+    transition: width 0.5s ease;
+    border-radius: 10px;
+}
+
+.progress-text {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    font-weight: bold;
+}
+
+/* Stats */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: linear-gradient(135deg, #ffe6f0, #fff5f7);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.stat-number {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.stat-label {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Todo List */
+.todo-list {
+    list-style: none;
+}
+
+.todo-item {
+    background: white;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 12px;
+    border-left: 5px solid var(--secondary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.todo-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.todo-item.high-priority {
+    border-left-color: #ee5a6f;
+    background: linear-gradient(135deg, #fff5f7, #ffe6f0);
+}
+
+.todo-item.medium-priority {
+    border-left-color: #ffa502;
+    background: linear-gradient(135deg, #fff9f0, #ffe8cc);
+}
+
+.todo-item.low-priority {
+    border-left-color: #1dd1a1;
+    background: linear-gradient(135deg, #f0fff7, #e6fef5);
+}
+
+.todo-item.completed {
+    opacity: 0.7;
+    background: #f9f9f9;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.todo-content {
+    flex: 1;
+}
+
+.todo-text {
+    font-weight: 500;
+    color: var(--text-dark);
+    word-break: break-word;
+    margin-bottom: 5px;
+}
+
+.todo-meta {
+    font-size: 12px;
+    color: #999;
+}
+
+.todo-priority {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.priority-high {
+    background: #ffebee;
+    color: #ee5a6f;
+}
+
+.priority-medium {
+    background: #fff3e0;
+    color: #ffa502;
+}
+
+.priority-low {
+    background: #e8f5e9;
+    color: #1dd1a1;
+}
+
+.button-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.todo-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.complete-btn {
+    background: linear-gradient(135deg, #1dd1a1, #10ac84);
+    color: white;
+    box-shadow: 0 4px 10px rgba(29, 209, 161, 0.3);
+}
+
+.complete-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(29, 209, 161, 0.4);
+}
+
+.edit-btn {
+    background: linear-gradient(135deg, #54a0ff, #48a8ff);
+    color: white;
+    box-shadow: 0 4px 10px rgba(84, 160, 255, 0.3);
+}
+
+.edit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(84, 160, 255, 0.4);
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, #ee5a6f, #f56e79);
+    color: white;
+    box-shadow: 0 4px 10px rgba(238, 90, 111, 0.3);
+}
+
+.delete-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(238, 90, 111, 0.4);
+}
+
+.todo-btn:active {
+    transform: scale(0.95);
+}
+
+/* Empty State */
+.empty-state {
+    text-align:
